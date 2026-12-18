@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}QR Scanner{% endblock %}
+{% block content %}
+<h1>QR check-in scanner</h1>
+<p>Scan a student's QR ticket with your device camera, or paste the ticket code below. Attendance is recorded automatically on a valid scan.</p>
+<div id="reader" style="max-width:480px"></div>
+<form id="scan-form" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="token">Ticket code</label>
+    <input id="token" name="token" placeholder="Paste ticket code">
+    <button class="btn" type="submit">Check ticket</button>
+</form>
+<div id="scan-result" class="alert" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='lib/html5-qrcode.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

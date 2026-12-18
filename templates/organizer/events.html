@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My Events{% endblock %}
+{% block content %}
+<h1>My events</h1>
+<table class="table">
+    <thead><tr><th>Title</th><th>Date</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for event in events %}
+        <tr><td>{{ event.title }}</td><td>{{ event.event_date or '' }}</td><td>{{ event.status }}</td>
+            <td><a href="{{ url_for('organizer.organizer_event_detail', event_id=event.id) }}">Registrations</a></td></tr>
+    {% else %}
+        <tr><td colspan="4">No events assigned.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

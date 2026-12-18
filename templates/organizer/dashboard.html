@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Organizer Dashboard{% endblock %}
+{% block content %}
+<h1>Your assigned events</h1>
+<div class="grid">
+    {% for s in stats %}
+        <article class="card">
+            <h2>{{ s.event.title }}</h2>
+            <ul class="meta">
+                <li>Registrations: {{ s.registrations }}</li>
+                <li>Attendance: {{ s.attendance }}</li>
+                {% if s.event.event_date %}<li>Date: {{ s.event.event_date }}</li>{% endif %}
+            </ul>
+            <p>
+                <a class="btn" href="{{ url_for('organizer.organizer_event_detail', event_id=s.event.id) }}">Registrations</a>
+                <a class="btn alt" href="{{ url_for('organizer.organizer_event_attendance', event_id=s.event.id) }}">Attendance</a>
+            </p>
+        </article>
+    {% else %}
+        <p>No events are assigned to you yet. An admin must assign you to events.</p>
+    {% endfor %}
+</div>
+<p><a class="btn" href="{{ url_for('organizer.scan') }}">Open QR scanner</a></p>
+{% endblock %}

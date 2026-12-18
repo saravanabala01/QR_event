@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Organizers{% endblock %}
+{% block content %}
+<h1>Organizers</h1>
+<form class="form" method="post" action="{{ url_for('admin.organizer_create') }}" novalidate>
+    {{ form.csrf_token }}
+    {{ form.username.label }} {{ form.username }}
+    {{ form.password.label }} {{ form.password }}
+    {{ form.email.label }} {{ form.email }}
+    {{ form.submit(class="btn") }}
+</form>
+<table class="table">
+    <thead><tr><th>Username</th><th>Email</th><th>Assigned event IDs</th><th>Assign / unassign</th></tr></thead>
+    <tbody>
+    {% for item in users %}
+        <tr>
+            <td>{{ item.user.username }}</td>
+            <td>{{ item.user.email or '' }}</td>
+            <td>{{ item.event_ids | join(', ') }}</td>
+            <td>
+                <form class="inline" method="post" action="{{ url_for('admin.organizer_assign') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="organizer_id" value="{{ item.user.id }}">
+                    <select name="event_id">
+                        {% for e in events %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}
+                    </select>
+                    <button>Assign</button>
+                </form>
+                <form class="inline" method="post" action="{{ url_for('admin.organizer_unassign') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="organizer_id" value="{{ item.user.id }}">
+                    <select name="event_id">
+                        {% for e in events %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}
+                    </select>
+                    <button>Unassign</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4">No organizers yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

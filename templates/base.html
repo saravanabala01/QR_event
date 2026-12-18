@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}QR Code Event Check-in{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">QR<span>Check-in</span></div>
+        <nav class="nav">
+            {% if request.endpoint and (request.endpoint.startswith('admin.') or request.endpoint == 'auth.login_admin') %}
+                <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('admin.events') }}">Events</a>
+                <a href="{{ url_for('admin.registrations') }}">Registrations</a>
+                <a href="{{ url_for('admin.organizers') }}">Organizers</a>
+                <a href="{{ url_for('admin.audit_logs') }}">Audit Logs</a>
+            {% elif request.endpoint and request.endpoint.startswith('organizer.') %}
+                <a href="{{ url_for('organizer.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('organizer.organizer_events') }}">My Events</a>
+                <a href="{{ url_for('organizer.scan') }}">QR Scanner</a>
+            {% elif request.endpoint and request.endpoint.startswith('student.') %}
+                <a href="{{ url_for('student.events') }}">Events</a>
+                <a href="{{ url_for('student.registrations') }}">My Registrations</a>
+                <a href="{{ url_for('student.recover') }}">Recover Ticket</a>
+                <a href="{{ url_for('auth.login_admin') }}">Admin Login</a>
+            {% else %}
+                <a href="{{ url_for('student.events') }}">Student Portal</a>
+                <a href="{{ url_for('auth.login_admin') }}">Admin Login</a>
+                <a href="{{ url_for('auth.login_organizer') }}">Organizer Login</a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-footer">
+            {% if current_user.is_authenticated %}
+                <p>Signed in as <strong>{{ current_user.username }}</strong></p>
+                {% if current_user.role == 'admin' %}
+                    <form method="post" action="{{ url_for('auth.logout_admin') }}">
+                        <button type="submit" class="btn btn-small">Logout</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{{ url_for('auth.logout_organizer') }}">
+                        <button type="submit" class="btn btn-small">Logout</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </aside>
+    <main class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

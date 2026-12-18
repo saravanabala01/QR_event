@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Open Events - QR Code Event Check-in{% endblock %}
+{% block content %}
+<h1>Open events</h1>
+<p>Browse events and register. No account is required: you will verify your college email with a code, then receive a QR ticket.</p>
+<div class="grid">
+    {% for event in events %}
+        <article class="card">
+            <h2>{{ event.title }}</h2>
+            {% if event.description %}<p>{{ event.description }}</p>{% endif %}
+            <ul class="meta">
+                {% if event.event_date %}<li>Event date: {{ event.event_date }}</li>{% endif %}
+                {% if event.venue %}<li>Venue: {{ event.venue }}</li>{% endif %}
+                {% if event.registration_close %}<li>Registration closes: {{ event.registration_close }}</li>{% endif %}
+                <li>Seats: {{ event.max_participants }}</li>
+            </ul>
+            <a class="btn" href="{{ url_for('student.register', event_id=event.id) }}">Register</a>
+        </article>
+    {% else %}
+        <p>No events are currently open for registration.</p>
+    {% endfor %}
+</div>
+{% endblock %}

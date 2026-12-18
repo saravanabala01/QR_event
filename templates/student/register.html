@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register - {{ event.title }}{% endblock %}
+{% block content %}
+<h1>Register for {{ event.title }}</h1>
+{% if event.description %}<p>{{ event.description }}</p>{% endif %}
+<form class="form" method="post" action="{{ url_for('student.register', event_id=event.id) }}" novalidate>
+    {{ form.csrf_token }}
+    {{ form.event_id.label }} {{ form.event_id(value=event.id, readonly=true) }}
+    {{ form.student_name.label }} {{ form.student_name }}
+    {{ form.register_number.label }} {{ form.register_number }}
+    {{ form.department.label }} {{ form.department }}
+    {{ form.academic_year.label }} {{ form.academic_year }}
+    {{ form.college_email.label }} {{ form.college_email }}
+    {{ form.mobile.label }} {{ form.mobile }}
+    {{ form.submit(class="btn") }}
+</form>
+<p class="hint">After submitting, a 6-digit code will be emailed to your college email address. Your QR ticket is issued only after you verify it.</p>
+{% endblock %}

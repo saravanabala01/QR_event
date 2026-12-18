@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<ul class="meta">
+    <li>Status: {{ event.status }}</li>
+    {% if event.event_date %}<li>Event date: {{ event.event_date }}</li>{% endif %}
+    {% if event.venue %}<li>Venue: {{ event.venue }}</li>{% endif %}
+    <li>Capacity: {{ event.max_participants }}</li>
+</ul>
+{% if event.description %}<p>{{ event.description }}</p>{% endif %}
+
+<h2>Registrations ({{ regs|length }})</h2>
+<table class="table">
+    <thead><tr><th>Name</th><th>Register no</th><th>Department</th><th>Year</th><th>Email</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in regs %}
+        <tr><td>{{ r.student_name }}</td><td>{{ r.register_number }}</td><td>{{ r.department }}</td><td>{{ r.academic_year }}</td><td>{{ r.college_email }}</td><td>{{ r.status }}</td></tr>
+    {% else %}
+        <tr><td colspan="6">No registrations yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Attendance ({{ attendance|length }})</h2>
+<table class="table">
+    <thead><tr><th>Student</th><th>Checked in</th></tr></thead>
+    <tbody>
+    {% for a in attendance %}
+        <tr><td>{{ a.student_name }}</td><td>{{ a.checked_in_at }}</td></tr>
+    {% else %}
+        <tr><td colspan="2">No check-ins yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a class="btn" href="{{ url_for('admin.events') }}">Back to events</a></p>
+{% endblock %}

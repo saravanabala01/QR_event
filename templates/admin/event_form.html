@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if form.title.data else 'New' }} Event{% endblock %}
+{% block content %}
+<h1>{{ 'Edit event' if form.title.data else 'Create event' }}</h1>
+<form class="form" method="post" action="{{ action }}" novalidate>
+    {{ form.csrf_token }}
+    {{ form.title.label }} {{ form.title }}
+    {{ form.description.label }} {{ form.description(rows=3) }}
+    {{ form.venue.label }} {{ form.venue }}
+    {{ form.event_date.label }} {{ form.event_date }}
+    {{ form.registration_open.label }} {{ form.registration_open }}
+    {{ form.registration_close.label }} {{ form.registration_close }}
+    {{ form.max_participants.label }} {{ form.max_participants }}
+    {{ form.submit(class="btn") }}
+</form>
+{% endblock %}

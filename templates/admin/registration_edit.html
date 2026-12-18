@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Registration{% endblock %}
+{% block content %}
+<h1>Edit registration</h1>
+<form class="form" method="post" action="{{ action }}" novalidate>
+    {{ form.csrf_token }}
+    {{ form.student_name.label }} {{ form.student_name }}
+    {{ form.register_number.label }} {{ form.register_number }}
+    {{ form.department.label }} {{ form.department }}
+    {{ form.academic_year.label }} {{ form.academic_year }}
+    {{ form.college_email.label }} {{ form.college_email }}
+    {{ form.mobile.label }} {{ form.mobile }}
+    {{ form.submit(class="btn") }}
+</form>
+{% endblock %}

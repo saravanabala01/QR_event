@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Registrations{% endblock %}
+{% block content %}
+<h1>My registrations</h1>
+{% if regs %}
+<table class="table">
+    <thead><tr><th>Event</th><th>Status</th><th>Register number</th></tr></thead>
+    <tbody>
+    {% for r in regs %}
+        <tr><td>{{ r.event_title }}</td><td>{{ r.status }}</td><td>{{ r.register_number }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a class="btn" href="{{ url_for('student.ticket') }}">View my ticket</a></p>
+{% else %}
+<p>No verified registrations on this device yet. <a href="{{ url_for('student.events') }}">Browse events</a> or <a href="{{ url_for('student.recover') }}">recover a ticket</a>.</p>
+{% endif %}
+{% endblock %}

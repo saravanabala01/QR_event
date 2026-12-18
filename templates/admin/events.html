@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h1>Events</h1>
+<p><a class="btn" href="{{ url_for('admin.event_new') }}">Create event</a></p>
+<form class="inline-form" method="get" action="{{ url_for('admin.events') }}">
+    <input name="search" value="{{ search }}" placeholder="Search title or venue">
+    <select name="status">
+        <option value="">Any status</option>
+        {% for s in ['draft', 'published', 'closed', 'cancelled'] %}
+            <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <select name="sort">
+        {% for v, label in [('created', 'Newest'), ('title', 'Title'), ('date', 'Event date')] %}
+            <option value="{{ v }}" {% if sort == v %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button class="btn" type="submit">Filter</button>
+</form>
+<table class="table">
+    <thead><tr><th>Title</th><th>Status</th><th>Event date</th><th>Venue</th><th>Capacity</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for event in events %}
+        <tr>
+            <td><a href="{{ url_for('admin.event_detail', event_id=event.id) }}">{{ event.title }}</a></td>
+            <td>{{ event.status }}</td>
+            <td>{{ event.event_date or '' }}</td>
+            <td>{{ event.venue or '' }}</td>
+            <td>{{ event.max_participants }}</td>
+            <td>
+                <a href="{{ url_for('admin.event_edit', event_id=event.id) }}">Edit</a>
+                <form class="inline" method="post" action="{{ url_for('admin.event_publish', event_id=event.id) }}">{{ '' }}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Publish</button></form>
+                <form class="inline" method="post" action="{{ url_for('admin.event_unpublish', event_id=event.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Unpublish</button></form>
+                <form class="inline" method="post" action="{{ url_for('admin.event_close', event_id=event.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Close</button></form>
+                <form class="inline" method="post" action="{{ url_for('admin.event_delete', event_id=event.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Delete</button></form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">No events found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

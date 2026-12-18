@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<div class="kpis">
+    <div class="kpi"><strong>{{ stats.total_events }}</strong><span>Total events</span></div>
+    <div class="kpi"><strong>{{ stats.total_registrations }}</strong><span>Registrations</span></div>
+    <div class="kpi"><strong>{{ stats.verified_registrations }}</strong><span>Verified emails</span></div>
+    <div class="kpi"><strong>{{ stats.total_attendance }}</strong><span>Total attendance</span></div>
+    <div class="kpi"><strong>{{ stats.pending_checkins }}</strong><span>Pending check-ins</span></div>
+    <div class="kpi"><strong>{{ stats.attendance_percentage }}%</strong><span>Attendance %</span></div>
+</div>
+<div class="charts">
+    <div class="card"><h2>Event-wise registrations</h2><canvas id="eventChart" height="200"></canvas></div>
+    <div class="card"><h2>Department-wise registrations</h2><canvas id="deptChart" height="200"></canvas></div>
+</div>
+<p>
+    <a class="btn" href="{{ url_for('api.admin_report_export', format='csv', group='event') }}">Event report (CSV)</a>
+    <a class="btn alt" href="{{ url_for('api.admin_report_export', format='excel', group='event') }}">Event report (Excel)</a>
+    <a class="btn" href="{{ url_for('api.admin_report_export', format='csv', group='department') }}">Department report (CSV)</a>
+    <a class="btn alt" href="{{ url_for('api.admin_report_export', format='excel', group='department') }}">Department report (Excel)</a>
+</p>
+<h2>Exports are based on live database data.</h2>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='lib/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

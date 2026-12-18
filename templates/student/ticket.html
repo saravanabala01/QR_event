@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your QR Ticket{% endblock %}
+{% block content %}
+<h1>Registration confirmed</h1>
+<div class="card">
+    <h2>{{ event.title }}</h2>
+    <ul class="meta">
+        <li>Student: {{ reg.student_name }}</li>
+        <li>Register number: {{ reg.register_number }}</li>
+        <li>Department: {{ reg.department }}</li>
+        <li>Academic year: {{ reg.academic_year }}</li>
+        {% if event and event.event_date %}<li>Event date: {{ event.event_date }}</li>{% endif %}
+        {% if event and event.venue %}<li>Venue: {{ event.venue }}</li>{% endif %}
+    </ul>
+    <img class="qr" src="{{ qr_data_uri }}" alt="QR ticket">
+    <p>
+        <a class="btn" href="{{ url_for('student.download') }}">Download QR ticket</a>
+    </p>
+    <p class="hint">Show this QR code at check-in. The QR contains only a ticket ID, no personal information. If you lose it, <a href="{{ url_for('student.recover') }}">recover your ticket</a> with a fresh email verification. Recovering a ticket revokes the old one.</p>
+</div>
+{% endblock %}

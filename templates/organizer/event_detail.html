@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }} - registrations</h1>
+<form class="inline-form" method="get" action="{{ url_for('organizer.organizer_event_detail', event_id=event.id) }}">
+    <input name="search" placeholder="Search registered students">
+    <button class="btn" type="submit">Search</button>
+</form>
+<table class="table">
+    <thead><tr><th>Name</th><th>Register no</th><th>Department</th><th>Year</th><th>Email</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in regs %}
+        <tr><td>{{ r.student_name }}</td><td>{{ r.register_number }}</td><td>{{ r.department }}</td><td>{{ r.academic_year }}</td><td>{{ r.college_email }}</td><td>{{ r.status }}</td></tr>
+    {% else %}
+        <tr><td colspan="6">No registrations found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a class="btn" href="{{ url_for('organizer.organizer_event_attendance', event_id=event.id) }}">Attendance history</a></p>
+{% endblock %}

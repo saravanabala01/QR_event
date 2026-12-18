@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Registrations{% endblock %}
+{% block content %}
+<h1>Registrations</h1>
+<form class="inline-form" method="get" action="{{ url_for('admin.registrations') }}">
+    <input name="search" value="{{ search }}" placeholder="Search name, register no, email">
+    <select name="status">
+        <option value="">Any status</option>
+        {% for s in ['pending', 'verified', 'cancelled'] %}
+            <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <input name="department" value="{{ department }}" placeholder="Department">
+    <button class="btn" type="submit">Filter</button>
+</form>
+<table class="table">
+    <thead><tr><th>Event</th><th>Name</th><th>Register no</th><th>Department</th><th>Email</th><th>Mobile</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for r in regs %}
+        <tr>
+            <td>{{ r.event_title }}</td><td>{{ r.student_name }}</td><td>{{ r.register_number }}</td>
+            <td>{{ r.department }}</td><td>{{ r.college_email }}</td><td>{{ r.mobile }}</td><td>{{ r.status }}</td>
+            <td><a href="{{ url_for('admin.registration_edit', registration_id=r.id) }}">Edit</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="8">No registrations match.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

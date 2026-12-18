@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Recover Ticket{% endblock %}
+{% block content %}
+<h1>Recover your ticket</h1>
+<p>Enter the college email you registered with. We will send a fresh verification code; after verifying, your previous ticket is revoked and a new ticket is issued.</p>
+<form class="form" method="post" action="{{ url_for('student.recover') }}" novalidate>
+    {{ form.csrf_token }}
+    {{ form.email.label }} {{ form.email }}
+    {{ form.submit(class="btn") }}
+</form>
+{% endblock %}
